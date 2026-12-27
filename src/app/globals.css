@@ -1,0 +1,320 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #F7F6F2;
+  --surface: #FFFFFF;
+  --surface-subtle: #EFECE4;
+  --border: #DFDBD0;
+  --primary: #1D4ED8;
+  --primary-hover: #1E40AF;
+  --primary-foreground: #FFFFFF;
+  --secondary: #C2410C;
+  --secondary-hover: #9A3412;
+  --secondary-foreground: #FFFFFF;
+  --text-primary: #141413;
+  --text-muted: #52524E;
+
+  --success: #15803D;
+  --success-bg: #DCFCE7;
+  --warning: #B45309;
+  --warning-bg: #FEF3C7;
+  --danger: #BE123C;
+  --danger-bg: #FFE4E6;
+
+  --node-entry-bg: #DBEAFE;
+  --node-entry-border: #2563EB;
+  --node-entry-text: #1E3A8A;
+
+  --node-page-bg: #FEF3C7;
+  --node-page-border: #D97706;
+  --node-page-text: #78350F;
+
+  --node-action-bg: #DCFCE7;
+  --node-action-border: #16A34A;
+  --node-action-text: #14532D;
+
+  --node-conversion-bg: #FFEDD5;
+  --node-conversion-border: #EA580C;
+  --node-conversion-text: #9A3412;
+
+  --sf-radius-sm: 8px;
+  --sf-radius-md: 12px;
+  --sf-radius-lg: 16px;
+
+  --shadow-active: 0 10px 28px -10px rgba(20, 20, 19, 0.14);
+  --shadow-modal: 0 20px 44px -16px rgba(20, 20, 19, 0.18);
+  --canvas-dot: rgba(20, 20, 19, 0.16);
+}
+
+.dark {
+  --background: #111214;
+  --surface: #191B1F;
+  --surface-subtle: #23262C;
+  --border: #2E323A;
+  --primary: #60A5FA;
+  --primary-hover: #93C5FD;
+  --primary-foreground: #0F172A;
+  --secondary: #FB923C;
+  --secondary-hover: #FDBA74;
+  --secondary-foreground: #111214;
+  --text-primary: #F3F4F6;
+  --text-muted: #9CA3AF;
+
+  --success: #4ADE80;
+  --success-bg: #052E16;
+  --warning: #FBBF24;
+  --warning-bg: #451A03;
+  --danger: #FB7185;
+  --danger-bg: #4C0519;
+
+  --node-entry-bg: #172554;
+  --node-entry-border: #60A5FA;
+  --node-entry-text: #DBEAFE;
+
+  --node-page-bg: #451A03;
+  --node-page-border: #FBBF24;
+  --node-page-text: #FEF3C7;
+
+  --node-action-bg: #052E16;
+  --node-action-border: #4ADE80;
+  --node-action-text: #DCFCE7;
+
+  --node-conversion-bg: #431407;
+  --node-conversion-border: #FB923C;
+  --node-conversion-text: #FFEDD5;
+
+  --shadow-active: 0 12px 32px -10px rgba(0, 0, 0, 0.55);
+  --shadow-modal: 0 24px 52px -16px rgba(0, 0, 0, 0.7);
+  --canvas-dot: rgba(243, 244, 246, 0.18);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+}
+
+@layer base {
+  html {
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Tactile paper grain overlay scoped gently so Architectural Paper feels physical */
+.architectural-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Subtle drafting dot-grid restricted strictly to the interactive flowchart canvas */
+.drafting-canvas-grid {
+  background-color: var(--background);
+  background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Markdown editorial reading styles */
+.blueprint-prose h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+}
+.blueprint-prose h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  margin-top: 1.75rem;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+}
+.blueprint-prose h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.4rem;
+  color: var(--text-primary);
+}
+.blueprint-prose p {
+  font-size: 0.95rem;
+  line-height: 1.68;
+  margin-bottom: 0.85rem;
+  color: var(--text-primary);
+}
+.blueprint-prose ul,
+.blueprint-prose ol {
+  margin-left: 1.25rem;
+  margin-bottom: 0.9rem;
+}
+.blueprint-prose ul {
+  list-style-type: disc;
+}
+.blueprint-prose ol {
+  list-style-type: decimal;
+}
+.blueprint-prose li {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  margin-bottom: 0.35rem;
+}
+.blueprint-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 0.12rem 0.38rem;
+  border-radius: 6px;
+  background-color: var(--surface-subtle);
+  color: var(--text-primary);
+}
+.blueprint-prose pre {
+  overflow-x: auto;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-subtle);
+  margin-bottom: 1rem;
+}
+.blueprint-prose pre code {
+  padding: 0;
+  background: transparent;
+}
+.blueprint-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.88rem;
+  display: block;
+  overflow-x: auto;
+}
+.blueprint-prose th,
+.blueprint-prose td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.blueprint-prose th {
+  background-color: var(--surface-subtle);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+.blueprint-prose blockquote {
+  border-left: 3px solid var(--primary);
+  padding: 0.5rem 0.9rem;
+  margin: 1rem 0;
+  background-color: var(--surface-subtle);
+  border-radius: 0 8px 8px 0;
+  color: var(--text-muted);
+}
+
+/* React Flow theme integration */
+.react-flow__controls {
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  box-shadow: var(--shadow-active) !important;
+}
+.react-flow__controls-button {
+  background-color: var(--surface) !important;
+  border-bottom: 1px solid var(--border) !important;
+  color: var(--text-primary) !important;
+  fill: var(--text-primary) !important;
+  width: 36px !important;
+  height: 36px !important;
+}
+.react-flow__controls-button:hover {
+  background-color: var(--surface-subtle) !important;
+}
+.react-flow__minimap {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
